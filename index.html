@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام الدوام المرن - د. نواف خالد الزعبي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .instructions {
+            background: #f8f9fa;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .stages-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 20px;
+            gap: 20px;
+        }
+        
+        .stage-box {
+            width: 180px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+            text-align: center;
+            position: relative;
+        }
+        
+        .stage-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stage-header {
+            background: #3498db;
+            color: white;
+            padding: 20px 15px;
+        }
+        
+        .stage-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .stage-title {
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        
+        .content-container {
+            padding: 20px;
+            display: none;
+            background: #f8f9fa;
+            border-top: 1px solid #ddd;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .content-box {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+        }
+        
+        .content-text {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .content-list {
+            padding-right: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .content-list li {
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-right: 5px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .btn-print {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 15px 0;
+            transition: background 0.3s;
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-print:hover {
+            background: #2980b9;
+        }
+        
+        .active-stage {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .schedule-table thead tr {
+            background-color: #3498db;
+            color: #ffffff;
+            text-align: right;
+        }
+        
+        .schedule-table th,
+        .schedule-table td {
+            padding: 8px 10px;
+            text-align: center;
+            border: 1px solid #ddd;
+        }
+        
+        .schedule-table tbody tr {
+            border-bottom: 1px solid #dddddd;
+        }
+        
+        .schedule-table tbody tr:nth-of-type(even) {
+            background-color: #f3f3f3;
+        }
+        
+        .schedule-table tbody tr:last-of-type {
+            border-bottom: 2px solid #3498db;
+        }
+        
+        .schedule-table tbody tr.active-row {
+            font-weight: bold;
+            color: #3498db;
+        }
+
+        .example-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .example-table th,
+        .example-table td {
+            padding: 10px;
+            text-align: right;
+            border: 1px solid #ddd;
+        }
+        
+        .example-table th {
+            background-color: #2c3e50;
+            color: white;
+        }
+        
+        .example-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        
+        /* تصميم الآلة الحاسبة */
+        .calculator-container {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .calculator-title {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+        }
+        
+        .calculator-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .calculator-result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #e8f4fc;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .btn-calculate {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            grid-column: span 2;
+            transition: background 0.3s;
+        }
+        
+        .btn-calculate:hover {
+            background: #219653;
+        }
+        
+        /* شريط التقدم */
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: #e0e0e0;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: #3498db;
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        /* تصميم متجاوب للجوال */
+        @media (max-width: 768px) {
+            .stages-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .stage-box {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .calculator-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-calculate {
+                grid-column: span 1;
+            }
+            
+            .schedule-table {
+                font-size: 0.7rem;
+            }
+            
+            .schedule-table th, 
+            .schedule-table td {
+                padding: 5px 3px;
+            }
+
+            .example-table {
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* إشعارات */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            background: #27ae60;
+            color: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        /* زر العودة للأعلى */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #3498db;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 999;
+        }
+        
+        .back-to-top.show {
+            opacity: 1;
+        }
+        
+        .back-to-top:hover {
+            background: #2980b9;
+        }
+        
+        .info-section {
+            background: #e8f4fc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-right: 5px solid #3498db;
+        }
+        
+        .info-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #3498db;
+        }
+        
+        .btn-download {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .btn-download:hover {
+            background: #c0392b;
+        }
+        
+        .author-signature {
+            text-align: left;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #3498db;
+            font-style: italic;
+        }
+        
+        .pdf-only {
+            display: none;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .stages-container, .instructions, .btn-print, .btn-download, .back-to-top {
+                display: none;
+            }
+            
+            .content-container {
+                display: block !important;
+                padding: 10px;
+            }
+            
+            .pdf-only {
+                display: block;
+                text-align: center;
+                margin-bottom: 20px;
+                font-weight: bold;
+                color: #2c3e50;
+            }
+        }
+
+        .section-title {
+            color: #2c3e50;
+            margin: 25px 0 15px 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #3498db;
+        }
+
+        .special-cases {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-right: 3px solid #3498db;
+        }
+
+        .case-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> نظام الدوام المرن للعاملين في التعليم</h1>
+            <p class="description">إعداد: د. خالد نواف الزعبي - مدرسة الشدادية المتوسطة بنين</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </header>
+        
+        <div class="instructions">
+            <p>انقر على المرحلة التعليمية لعرض تفاصيل نظام الدوام المرن الخاص بها</p>
+        </div>
+        
+        <div class="stages-container">
+            <!-- رياض الأطفال -->
+            <div class="stage-box active-stage" onclick="showContent(1)">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-child"></i>
+                    </div>
+                    <h3 class="stage-title">رياض الأطفال</h3>
+                </div>
+            </div>
+            
+            <!-- الابتدائية -->
+            <div class="stage-box" onclick="showContent(2)">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-pencil-alt"></i>
+                    </div>
+                    <h3 class="stage-title">الابتدائية</h3>
+                </div>
+            </div>
+            
+            <!-- المتوسطة -->
+            <div class="stage-box" onclick="showContent(3)">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3 class="stage-title">المتوسطة</h3>
+                </div>
+            </div>
+            
+            <!-- الثانوية -->
+            <div class="stage-box" onclick="showContent(4)">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3 class="stage-title">الثانوية</h3>
+                </div>
+            </div>
+            
+            <!-- الوزارة والمناطق -->
+            <div class="stage-box" onclick="showContent(5)">
+                <div class="stage-header">
+                    <div class="stage-icon">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3 class="stage-title">الوزارة والمناطق</h3>
+                </div>
+            </div>
+        </div>
+        
+        <!-- حاسبة الدوام المرن -->
+        <div class="content-container" id="calculator-content">
+            <div class="calculator-container">
+                <h2 class="calculator-title">حاسبة الدوام المرن</h2>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label for="stage">المرحلة التعليمية:</label>
+                        <select id="stage">
+                            <option value="kindergarten">رياض الأطفال</option>
+                            <option value="elementary">الابتدائية</option>
+                            <option value="middle">المتوسطة</option>
+                            <option value="high">الثانوية</option>
+                            <option value="ministry">الوزارة والمناطق</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="arrival">وقت الحضور:</label>
+                        <input type="time" id="arrival" value="06:45">
+                    </div>
+                    <div class="form-group">
+                        <label for="required-hours">عدد ساعات العمل المطلوبة:</label>
+                        <input type="number" id="required-hours" value="8" min="1" max="12">
+                    </div>
+                    <div class="form-group">
+                        <label for="break-time">وقت الاستراحة (دقائق):</label>
+                        <input type="number" id="break-time" value="30" min="0" max="120">
+                    </div>
+                    <button class="btn-calculate" onclick="calculateSchedule()">احسب وقت الانصراف</button>
+                </div>
+                <div class="calculator-result" id="calculatorResult"></div>
+            </div>
+        </div>
+        
+        <!-- محتوى رياض الأطفال -->
+        <div class="content-container" id="content1" style="display: block;">
+            <div class="content-box">
+                <div class="pdf-only">نظام الدوام المرن - مرحلة رياض الأطفال</div>
+                <h2 class="content-title">قوانين الدوام المرن لمرحلة رياض الأطفال</h2>
+                
+                <div class="content-text">
+                    <p>جدول توضيح الحضور والانصراف وفقا لقانون الدوام المرن وتوقيت بصمة التواجد للعاملين في مرحلة رياض أطفال</p>
+                </div>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>موعد الحضور</th>
+                            <th>فترة التواجد</th>
+                            <th>موعد الانصراف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل 6:45</td><td>8:46 - 9:45</td><td>11:35</td></tr>
+                        <tr><td>6:45</td><td>8:46 - 9:45</td><td>11:35</td></tr>
+                        <tr><td>6:46</td><td>8:47 - 9:46</td><td>11:36</td></tr>
+                        <tr><td>6:47</td><td>8:48 - 9:47</td><td>11:37</td></tr>
+                        <tr><td>6:48</td><td>8:49 - 9:48</td><td>11:38</td></tr>
+                        <tr><td>6:49</td><td>8:50 - 9:49</td><td>11:39</td></tr>
+                        <tr><td>6:50</td><td>8:51 - 9:50</td><td>11:40</td></tr>
+                        <tr><td>6:51</td><td>8:52 - 9:51</td><td>11:41</td></tr>
+                        <tr><td>6:52</td><td>8:53 - 9:52</td><td>11:42</td></tr>
+                        <tr><td>6:53</td><td>8:54 - 9:53</td><td>11:43</td></tr>
+                        <tr><td>6:54</td><td>8:55 - 9:54</td><td>11:44</td></tr>
+                        <tr><td>6:55</td><td>8:56 - 9:55</td><td>11:45</td></tr>
+                        <tr><td>6:56</td><td>8:57 - 9:56</td><td>11:46</td></tr>
+                        <tr><td>6:57</td><td>8:58 - 9:57</td><td>11:47</td></tr>
+                        <tr><td>6:58</td><td>8:59 - 9:58</td><td>11:48</td></tr>
+                        <tr><td>6:59</td><td>9:00 - 10:00</td><td>11:49</td></tr>
+                        <tr><td>7:00</td><td>9:01 - 10:01</td><td>11:50</td></tr>
+                        <tr><td>7:01</td><td>9:02 - 10:02</td><td>11:51</td></tr>
+                        <tr><td>7:02</td><td>9:03 - 10:03</td><td>11:52</td></tr>
+                        <tr><td>7:03</td><td>9:04 - 10:04</td><td>11:53</td></tr>
+                        <tr><td>7:04</td><td>9:05 - 10:05</td><td>11:54</td></tr>
+                        <tr><td>7:05</td><td>9:06 - 10:06</td><td>11:55</td></tr>
+                        <tr><td>7:06</td><td>9:07 - 10:07</td><td>11:56</td></tr>
+                        <tr><td>7:07</td><td>9:08 - 10:08</td><td>11:57</td></tr>
+                        <tr><td>7:08</td><td>9:09 - 10:09</td><td>11:58</td></tr>
+                        <tr><td>7:09</td><td>9:10 - 10:10</td><td>11:59</td></tr>
+                        <tr><td>7:10</td><td>9:11 - 10:11</td><td>12:00</td></tr>
+                        <tr><td>7:11</td><td>9:12 - 10:12</td><td>12:01</td></tr>
+                        <tr><td>7:12</td><td>9:13 - 10:13</td><td>12:02</td></tr>
+                        <tr><td>7:13</td><td>9:14 - 10:14</td><td>12:03</td></tr>
+                        <tr><td>7:14</td><td>9:15 - 10:15</td><td>12:04</td></tr>
+                        <tr><td>7:15</td><td>9:16 - 10:16</td><td>12:05</td></tr>
+                        <tr><td>7:16</td><td>9:17 - 10:17</td><td>12:06</td></tr>
+                        <tr><td>7:17</td><td>9:18 - 10:18</td><td>12:07</td></tr>
+                        <tr><td>7:18</td><td>9:19 - 10:19</td><td>12:08</td></tr>
+                        <tr><td>7:19</td><td>9:20 - 10:20</td><td>12:09</td></tr>
+                        <tr><td>7:20</td><td>9:21 - 10:21</td><td>12:10</td></tr>
+                        <tr><td>7:21</td><td>9:22 - 10:22</td><td>12:11</td></tr>
+                        <tr><td>7:22</td><td>9:23 - 10:23</td><td>12:12</td></tr>
+                        <tr><td>7:23</td><td>9:24 - 10:24</td><td>12:13</td></tr>
+                        <tr><td>7:24</td><td>9:25 - 10:25</td><td>12:14</td></tr>
+                        <tr><td>7:25</td><td>9:26 - 10:26</td><td>12:15</td></tr>
+                        <tr><td>7:26</td><td>9:27 - 10:27</td><td>12:16</td></tr>
+                        <tr><td>7:27</td><td>9:28 - 10:28</td><td>12:17</td></tr>
+                        <tr><td>7:28</td><td>9:29 - 10:29</td><td>12:18</td></tr>
+                        <tr><td>7:29</td><td>9:30 - 10:30</td><td>12:19</td></tr>
+                        <tr><td>7:30</td><td>9:31 - 10:31</td><td>12:20</td></tr>
+                        <tr><td>7:31 فأكثر</td><td>9:31 - 10:31</td><td>12:20</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3 class="section-title">تعديل بداية الاستئذان:</h3>
+                <div class="content-text">
+                    <p>الاستئذان يحسب من بداية الدوام وبداية الدوام المرن من الفترة (6:45_7:30) إذا يستطيع المعلم تحديد بداية دوامه الذي سيحسب منه بداية استئذانه وبالتالي يحدد معها بصمة تواجده وموعد انصرافه خلال الفترة التي يحددها مثال استأذن المعلم وحضر الساعة 10:40 طلب بداية الدوام الساعة 7:00 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7 ومدة الاستئذان 3.40 واذا قام بطلب من الساعة 7:20 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7:20 ومدته 3.20 وفي حال عدم تعديل بداية الدوام فمدة الاستئذان 3 ساعات وموعد بصمة التواجد والانصراف كالحضور ساعة 7:30</p>
+                </div>
+
+                <h3 class="section-title">أمثلة على فترة التواجد والاستئذان:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1 (بدون تعديل من 7:30)</td>
+                        <td>يُحسب ويُعتبر كالحضور الساعة 7:30. موعد التواجد 9:31-10:30، والانصراف 12:20. مثال: حضر المعلّم من الاستئذان الساعة 9:30؛ ملزم بإثبات التواجد من 9:31 إلى 10:30، ولا يُعفى منها سوى الحضور من 9:31 فما بعد.</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2 (تعديل بداية إلى 7:25)</td>
+                        <td>يُحسب ويُعتبر كالحضور الساعة 7:25. موعد التواجد 9:26-10:25، والانصراف 12:15. مثال: حضر المعلّم من الاستئذان الساعة 9:27؛ فالمعلم معفي من التواجد لوقوع جزء من الاستئذان ضمن فترة التواجد.</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3 (تعديل بداية إلى 7:10)</td>
+                        <td>يُحسب ويُعتبر كالحضور الساعة 7:10. موعد التواجد من 9:11-10:10، والانصراف 12:00. مثال: حضر المعلّم من الاستئذان الساعة 9:15؛ فالمعلم معفي من التواجد لوقوع جزء من الاستئذان خلال فترة التواجد.</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4 (تعديل بداية إلى 6:45)</td>
+                        <td>يُحسب ويُعتبر كالحضور الساعة 6:45. موعد التواجد من 8:46-9:45، والانصراف 11:35. مثال: حضر المعلّم من الاستئذان الساعة 8:30؛ فالمعلم ملزم بإثبات التواجد من 8:46 إلى 9:45، ولا يُعفى من التواجد سوى الحضور من الساعة 8:46 وبعد.</td>
+                    </tr>
+                </table>
+
+                <h3 class="section-title">حالات خاصة:</h3>
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 1:</div>
+                    <p>استئذان قبل فترة وأثناء فترة التواجد مثال: معلّم كان موعد تواجده من 9:31-10:30 واستأذن الساعة 9:00 إلى نهاية الدوام، فإنه يُعفى من التواجد. ولو استأذن كذلك الساعة 10:00، يمكن الاكتفاء ببصمة الانصراف. (الاستئذان يكفي للإعفاء من التواجد)</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 2:</div>
+                    <p>استئذان خلال الدوام مثال: معلّم حضر الساعة 7:00 صباحًا، موعد انصرافه 11:50، وبصمة تواجده من 9:01-10:00. إذا استأذن خلال الدوام من 8:00-10:00 فإنه معفي من التواجد لوقوع الاستئذان خلال فترة التواجد. موعد انصرافه يبقى 11:50 لأن الانصراف مبني على وقت الحضور.</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 3:</div>
+                    <p>استئذان نهاية الدوام الاستئذان يُحسب بناءً على وقت الحضور. مثال: حضر المعلّم الساعة 7:10، موعد انصرافه 12:00. إذا استأذن الساعة 10:00 يُحسب استئذانه من 10:00-12:00، أي مدته ساعتان.</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 4:</div>
+                    <p>إعفاء من بصمة التواجد للإعفاء من بصمة التواجد يُحدَّد بداية الاستئذان قبل موعد الحضور بساعتين + دقيقة. مثال: حضر الساعة 9:25 من الاستئذان الصباحي، فتُحدّد البداية 7:24، فيُعفى من بصمة التواجد. موعد الانصراف يصبح 12:14.</p>
+                </div>
+
+                <h3 class="section-title">جدول تفصيلي لتخفيف العمل:</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>التخفيف</th>
+                            <th>عدد الساعات</th>
+                            <th>وقته</th>
+                            <th>حضور</th>
+                            <th>التواجد من-إلى</th>
+                            <th>انصراف</th>
+                            <th>الاستئذان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">معاق ورعاية معاق</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:45</td>
+                            <td>معفي</td>
+                            <td>12:05</td>
+                            <td rowspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:45</td>
+                            <td>معفي</td>
+                            <td>10:05</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:45</td>
+                            <td>معفي</td>
+                            <td>11:05</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">مجلس طبي</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:45</td>
+                            <td>11:45-10:46</td>
+                            <td>12:05</td>
+                            <td>للإعفاء من التواجد الحضور من 10:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:45</td>
+                            <td>9:45-8:46</td>
+                            <td>10:05</td>
+                            <td>للإعفاء من التواجد الحضور من 8:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:45</td>
+                            <td>10:45-9:46</td>
+                            <td>11:05</td>
+                            <td>للإعفاء من التواجد الحضور من 9:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>حقوق الطفل</td>
+                            <td colspan="5">لا تستحق الموظفة حسب اللوائح والقوانين</td>
+                            <td></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">أمثلة عامة شاملة:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1</td>
+                        <td>تخفيف ساعتين نهاية دوام حضر الساعة 09:15 من الاستئذان الصباحي يحسب الاستئذان من الساعة 6:45 وتكون مدته 2:30 وموعد الانصراف 10:05</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2</td>
+                        <td>تخفيف ساعتين بداية حضر الساعة 11:00 من الاستئذان الصباحي يحسب الاستئذان من الساعة 8:45 مدته 2:15 وموعد الانصراف 12:05</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3</td>
+                        <td>تخفيف ساعتين نهاية الدوام استأذن الساعة 09:00 نهاية الدوام يحسب الاستئذان من الساعة 09:00 إلى 10:05 مدته 1:05 ساعة</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4</td>
+                        <td>تخفيف نهاية ساعتين استأذن الساعة 8:30 إلى نهاية الدوام بصمة تواجد (8:46_09:45) فإنه معفي من التواجد لوقوع جزء من الاستئذان أثناء فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 5</td>
+                        <td>تخفيف ساعتين نهاية واستأذن خلال الدوام من الساعة 08:00 إلى 09:00 بصمة التواجد من 08:46 إلى 09:45 فإنه يعفي من التواجد لوقوع الاستئذان أثناء فترة التواجد وموعد الانصراف 10:05</td>
+                    </tr>
+                </table>
+                
+                <div class="info-section">
+                    <h3 class="info-title">معلومات مهمة عن دوام رياض الأطفال</h3>
+                    <ul class="content-list">
+                        <li>للمعلم 12 ساعة وعدد 4 استئذانات ومدة الاستئذان مفتوحة حسب موافقة الإدارة المدرسية ويمكن الحصول على أكثر من إذن باليوم الواحد</li>
+                        <li>يحتسب الاستئذان والتأخير بعد آخر وقت للدوام المرن (7:30) وعند الانصراف قبل الموعد المحدد لنهاية الدوام وكذلك عدم إثبات بصمة التواجد أو التأخير عنها</li>
+                        <li>المعلم غير ملزم بإثبات بصمة التواجد إذا حضر بعد مرور ساعتين + دقيقة من تحديد موعد استئذانه أو بداية دوامه أو وقع جزء من استئذانه خلال فترة التواجد</li>
+                        <li>الاستئذان خلال الدوام يتم إدخاله يدوياً بالنظم المتكاملة</li>
+                        <li>التأخير عن فترة التواجد فإنه يحتسب من بدايته مثال (بصمة التواجد من 9:01_10:00 قام بإثبات التواجد ساعة 11 مدة التأخير ساعتين)</li>
+                        <li>الاستئذان قبل موعد التواجد ويمر خلاله أو الاستئذان أثناء فترة التواجد يعفي من بصمة التواجد</li>
+                        <li>للإعفاء من بصمة التواجد الحضور من الساعة 9:31 وبعد في حال عدم تعديل الدوام الرسمي للاستئذان</li>
+                        <li>جميع الحالات التي يتم ذكرها تشمل للاستئذان الشخصي والطبي</li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <p><strong>ملاحظات عامة:</strong></p>
+                    <p>للمخفف 12 ساعة استئذان بعدد ٤ مرات بعد موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع استئذان باليوم الواحد</p>
+                    <p>الاستئذان لا يلغي التخفيف وموعد الحضور والانصراف والتواجد ثابته حتى لو حصل على استئذان</p>
+                    <p>يحسب الاستئذان من موعد بداية الدوام ويحسب التأخير بعد الحضور بعد بداية الدوام</p>
+                    <p>لا يمكن تعديل بداية استئذان فقط المتمتعين بالدوام المرن</p>
+                    <p>الاستئذان خلال الدوام يتم إدخاله يدوي بالنظم المتكاملة وجميع الحالات التي يتم ذكرها تشمل حالات الاستئذان الطبي والشخصي</p>
+                    <p>موعد التواجد ثابت سواء حضر قبل موعد دوامه أو بعد موعد دوامه</p>
+                    <p><strong>ملاحظة:</strong> في حال اختلاف المواعيد في برنامج ديوان الخدمة المدنية عن المواعيد المذكورة أعلاه يُرجى مراجعة قسم الإجازات والدوام للتأكد من ربط التوقيت</p>
+                </div>
+                
+                <div class="author-signature">
+                    <p><strong>إعداد: د. نواف خالد الزعبي</strong></p>
+                    <p>مدرسة الشدادية المتوسطة بنين</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- محتوى الابتدائية -->
+        <div class="content-container" id="content2">
+            <div class="content-box">
+                <div class="pdf-only">نظام الدوام المرن - المرحلة الابتدائية</div>
+                <h2 class="content-title">قوانين الدوام المرن للمرحلة الابتدائية</h2>
+                
+                <div class="content-text">
+                    <p>جدول توضيح الحضور والانصراف وفقا لقانون الدوام المرن وتوقيت بصمة التواجد للعاملين في المرحلة الابتدائية</p>
+                </div>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>موعد الحضور</th>
+                            <th>فترة التواجد</th>
+                            <th>موعد الانصراف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل 6:45</td><td>8:46 - 9:45</td><td>11:35</td></tr>
+                        <tr><td>6:45</td><td>8:46 - 9:45</td><td>11:35</td></tr>
+                        <tr><td>6:46</td><td>8:47 - 9:46</td><td>11:36</td></tr>
+                        <tr><td>6:47</td><td>8:48 - 9:47</td><td>11:37</td></tr>
+                        <tr><td>6:48</td><td>8:49 - 9:48</td><td>11:38</td></tr>
+                        <tr><td>6:49</td><td>8:50 - 9:49</td><td>11:39</td></tr>
+                        <tr><td>6:50</td><td>8:51 - 9:50</td><td>11:40</td></tr>
+                        <tr><td>6:51</td><td>8:52 - 9:51</td><td>11:41</td></tr>
+                        <tr><td>6:52</td><td>8:53 - 9:52</td><td>11:42</td></tr>
+                        <tr><td>6:53</td><td>8:54 - 9:53</td><td>11:43</td></tr>
+                        <tr><td>6:54</td><td>8:55 - 9:54</td><td>11:44</td></tr>
+                        <tr><td>6:55</td><td>8:56 - 9:55</td><td>11:45</td></tr>
+                        <tr><td>6:56</td><td>8:57 - 9:56</td><td>11:46</td></tr>
+                        <tr><td>6:57</td><td>8:58 - 9:57</td><td>11:47</td></tr>
+                        <tr><td>6:58</td><td>8:59 - 9:58</td><td>11:48</td></tr>
+                        <tr><td>6:59</td><td>9:00 - 10:00</td><td>11:49</td></tr>
+                        <tr><td>7:00</td><td>9:01 - 10:01</td><td>11:50</td></tr>
+                        <tr><td>7:01</td><td>9:02 - 10:02</td><td>11:51</td></tr>
+                        <tr><td>7:02</td><td>9:03 - 10:03</td><td>11:52</td></tr>
+                        <tr><td>7:03</td><td>9:04 - 10:04</td><td>11:53</td></tr>
+                        <tr><td>7:04</td><td>9:05 - 10:05</td><td>11:54</td></tr>
+                        <tr><td>7:05</td><td>9:06 - 10:06</td><td>11:55</td></tr>
+                        <tr><td>7:06</td><td>9:07 - 10:07</td><td>11:56</td></tr>
+                        <tr><td>7:07</td><td>9:08 - 10:08</td><td>11:57</td></tr>
+                        <tr><td>7:08</td><td>9:09 - 10:09</td><td>11:58</td></tr>
+                        <tr><td>7:09</td><td>9:10 - 10:10</td><td>11:59</td></tr>
+                        <tr><td>7:10</td><td>9:11 - 10:11</td><td>12:00</td></tr>
+                        <tr><td>7:11</td><td>9:12 - 10:12</td><td>12:01</td></tr>
+                        <tr><td>7:12</td><td>9:13 - 10:13</td><td>12:02</td></tr>
+                        <tr><td>7:13</td><td>9:14 - 10:14</td><td>12:03</td></tr>
+                        <tr><td>7:14</td><td>9:15 - 10:15</td><td>12:04</td></tr>
+                        <tr><td>7:15</td><td>9:16 - 10:16</td><td>12:05</td></tr>
+                        <tr><td>7:16</td><td>9:17 - 10:17</td><td>12:06</td></tr>
+                        <tr><td>7:17</td><td>9:18 - 10:18</td><td>12:07</td></tr>
+                        <tr><td>7:18</td><td>9:19 - 10:19</td><td>12:08</td></tr>
+                        <tr><td>7:19</td><td>9:20 - 10:20</td><td>12:09</td></tr>
+                        <tr><td>7:20</td><td>9:21 - 10:21</td><td>12:10</td></tr>
+                        <tr><td>7:21</td><td>9:22 - 10:22</td><td>12:11</td></tr>
+                        <tr><td>7:22</td><td>9:23 - 10:23</td><td>12:12</td></tr>
+                        <tr><td>7:23</td><td>9:24 - 10:24</td><td>12:13</td></tr>
+                        <tr><td>7:24</td><td>9:25 - 10:25</td><td>12:14</td></tr>
+                        <tr><td>7:25</td><td>9:26 - 10:26</td><td>12:15</td></tr>
+                        <tr><td>7:26</td><td>9:27 - 10:27</td><td>12:16</td></tr>
+                        <tr><td>7:27</td><td>9:28 - 10:28</td><td>12:17</td></tr>
+                        <tr><td>7:28</td><td>9:29 - 10:29</td><td>12:18</td></tr>
+                        <tr><td>7:29</td><td>9:30 - 10:30</td><td>12:19</td></tr>
+                        <tr><td>7:30</td><td>9:31 - 10:31</td><td>12:20</td></tr>
+                        <tr><td>7:31 فأكثر</td><td>9:31 - 10:31</td><td>12:20</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3 class="section-title">تعديل بداية الاستئذان:</h3>
+                <div class="content-text">
+                    <p>الاستئذان يحسب من بداية الدوام وبداية الدوام المرن من الفترة (6:45_7:30) إذا يستطيع المعلم تحديد بداية دوامه الذي سيحسب منه بداية استئذانه وبالتالي يحدد معها بصمة تواجده وموعد انصرافه خلال الفترة التي يحددها مثال استأذن المعلم وحضر الساعة 10:40 طلب بداية الدوام الساعة 7:00 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7 ومدة الاستئذان 3.40 واذا قام بطلب من الساعة 7:20 فيحسب منه الاستئذان وموعد بصمة التواجد والانصراف كالحضور ساعة 7:20 ومدته 3.20 وفي حال عدم تعديل بداية الدوام فمدة الاستئذان 3:10 وموعد بصمة التواجد والانصراف كالحضور ساعة 7:30</p>
+                </div>
+
+                <h3 class="section-title">أمثلة على فترة التواجد والاستئذان:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1 (بدون تعديل من 7:30)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:30. موعد التواجد من 9:31-10:30 والانصراف 12:20. مثال: حضر المعلم من الاستئذان الساعة 9:30 ملزم بإثبات التواجد من 9:31 إلى 10:30 ولا يعفى منها سوى الحضور من 9:31 وبعد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2 (تعديل بداية إلى 7:25)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:25. موعد التواجد 9:26 إلى 10:25 والانصراف 12:15. مثال: حضر المعلم من الاستئذان الساعة 9:27 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان بفترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3 (تعديل بداية إلى 7:10)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:10. موعد التواجد من 9:11-10:10 والانصراف 12:00. مثال: حضر المعلم من الاستئذان الساعة 9:15 فالمعلم معфи من التواجد لوقوع جزء من الاستئذان خلال فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4 (تعديل بداية إلى 6:45)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 6:45. موعد التواجد من 8:46-9:45 والانصراف 11:35. مثال: حضر المعلم من الاستئذان الساعة 8:30 فالمعلم ملزم بإثبات التواجد من 8:46 إلى 9:45 ولا يعفي من التواجد سوى الحضور من الساعة 8:46 وبعد</td>
+                    </tr>
+                </table>
+
+                <h3 class="section-title">حالات خاصة:</h3>
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 1:</div>
+                    <p>استئذان قبل فترة وأثناء فترة التواجد مثال: معلم كان موعد تواجده من 9:31-10:30 واستئذان الساعة 9:00 إلى نهاية الدوام فإنه يعفى من التواجد ولو استأذن كذلك الساعة 10:00 ممكن الاكتفاء ببصمة الانصراف (الاستئذان يكفي للإعفاء من التواجد)</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 2:</div>
+                    <p>استئذان خلال الدوام مثال: معلم حضر الساعة 7:00 صباحًا، موعد انصرافه 12:00، وبصمة تواجده من 9:01-10:00. إذا استأذن خلال الدوام من الساعة 8:00 إلى 10:00 فإنه معفي من التواجد لوقوع الاستئذان خلال فترة التواجد وموعد انصرافه يبقى 12:00 لأن الانصراف مبني على وقت الحضور</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 3:</div>
+                    <p>استئذان نهاية الدوام (الاستئذان مبني على وقت الحضور) مثال: حضر المعلم الساعة 7:20، موعد الانصراف 12:20. إذا استأذن الساعة 10:00 يحسب من الساعة 10:00 إلى 12:20 فتكون مدة الاستئذان ساعتان و20 دقيقة</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 4:</div>
+                    <p>للإعفاء من بصمة التواجد يحدد بداية الاستئذان قبل موعد الحضور بساعتين + دقيقة. مثال: حضر الساعة 9:25 من الاستئذان الصباحي، يحدد البداية 7:24، فيعفي من بصمة التواجد. موعد الانصراف يصبح 12:14</p>
+                </div>
+
+                <h3 class="section-title">جدول تفصيلي لتخفيف العمل:</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>التخفيف</th>
+                            <th>عدد الساعات</th>
+                            <th>وقته</th>
+                            <th>حضور</th>
+                            <th>التواجد من-إلى</th>
+                            <th>انصراف</th>
+                            <th>الاستئذان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">معاق ورعاية معاق</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:45</td>
+                            <td>معفي</td>
+                            <td>13:15</td>
+                            <td rowspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:45</td>
+                            <td>معفي</td>
+                            <td>11:15</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:45</td>
+                            <td>معفي</td>
+                            <td>12:15</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">مجلس طبي</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:45</td>
+                            <td>11:45-10:46</td>
+                            <td>13:15</td>
+                            <td>للإعفاء من التواجد الحضور من 10:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:45</td>
+                            <td>9:45-8:46</td>
+                            <td>11:15</td>
+                            <td>للإعفاء من التواجد الحضور من 8:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:45</td>
+                            <td>10:45-9:46</td>
+                            <td>12:15</td>
+                            <td>للإعفاء من التواجد الحضور من 9:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">حقوق الطفل</td>
+                            <td rowspan="2">حسب اللوائح والنظم</td>
+                            <td>بداية</td>
+                            <td>7:45</td>
+                            <td>10:45-9:46</td>
+                            <td>13:15</td>
+                            <td>للإعفاء من التواجد الحضور من 9:46 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:45</td>
+                            <td>9:45-8:46</td>
+                            <td>12:15</td>
+                            <td>للإعفاء من التواجد الحضور من 8:46 وبعد</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">أمثلة عامة شاملة:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1</td>
+                        <td>تخفيف ساعتين نهاية دوام حضر الساعة 09:45 من الاستئذان الصباحي يحسب الاستئذان من الساعة 6:45 وتكون مدته 3 ساعات وموعد الانصراف 12:15</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2</td>
+                        <td>تخفيف ساعتين بداية حضر الساعة 11:00 من الاستئذان الصباحي يحسب الاستئذان من الساعة 8:45 ومدته 2:15 وموعد الانصراف 13:15</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3</td>
+                        <td>تخفيف ساعة بداية الدوام استأذن الساعة 11:00 نهاية الدوام يحسب الاستئذان من الساعة 11:00 إلى 13:15 مدته 2:15 ساعة</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4</td>
+                        <td>تخفيف نهاية ساعة استأذن الساعة 8:30 إلى نهاية الدوام بصمة تواجد (8:46_9:45) فإنه معفي من التواجد لوقوع جزء من الاستئذان أثناء فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 5</td>
+                        <td>تخفيف ساعتين نهاية واستأذن خلال الدوام من الساعة 9:00 إلى 10:00 بصمة التواجد من 8:46 إلى 9:45 فإنه يعفي من التواجد لوقوع الاستئذان أثناء فترة التواجد وموعد الانصراف 11:15</td>
+                    </tr>
+                </table>
+                
+                <div class="info-section">
+                    <h3 class="info-title">معلومات مهمة عن دوام المرحلة الابتدائية</h3>
+                    <ul class="content-list">
+                        <li>للمعلم 12 ساعة وعدد 4 استئذانات ومدتها مفتوحة حسب موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع إذن باليوم الواحد</li>
+                        <li>يحتسب الاستئذان والتأخير بعد آخر وقت للدوام المرن (7:30) وعند الانصراف قبل الموعد المحدد لنهاية الدوام وكذلك عدم إثبات بصمة التواجد أو التأخير عنها</li>
+                        <li>المعلم غير ملزم بإثبات بصمة التواجد إذا حضر بعد مرور ساعتين + دقيقة من تحديد موعد استئذانه أو بداية دوامه أو وقع جزء من استئذانه خلال فترة التواجد</li>
+                        <li>الاستئذان خلال الدوام يتم إدخاله يدوياً بالنظم المتكاملة</li>
+                        <li>التأخير عن فترة التواجد فإنه يحتسب من بدايته مثال (بصمة التواجد من 9:01_10:00 قام بإثبات التواجد ساعة 11 مدة التأخير ساعتين)</li>
+                        <li>الاستئذان قبل موعد التواجد ويمر خلاله أو الاستئذان أثناء فترة التواجد يعفي من بصمة التواجد</li>
+                        <li>للإعفاء من بصمة التواجد الحضور من الساعة 9:31 وبعد في حال عدم تعديل الدوام الرسمي للاستئذان</li>
+                        <li>جميع الحالات التي يتم ذكرها تشمل للاستئذان الشخصي والطبي</li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <p><strong>ملاحظات عامة:</strong></p>
+                    <p>للمخفف 12 ساعة استئذان بعدد ٤ مرات بعد موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع استئذان باليوم الواحد</p>
+                    <p>الاستئذان لا يلغي التخفيف وموعد الحضور والانصراف والتواجد ثابته حتى لو حصل على استئذان</p>
+                    <p>يحسب الاستئذان من موعد بداية الدوام ويحسب التأخير بعد الحضور بعد بداية الدوام</p>
+                    <p>لا يمكن تعديل بداية استئذان فقط المتمتعين بالدوام المرن</p>
+                    <p>الاستئذان خلال الدوام يتم إدخاله يدوي بالنظم المتكاملة وجميع الحالات التي يتم ذكرها تشمل حالات الاستئذان الطبي والشخصي</p>
+                    <p>موعد التواجد ثابت سواء حضر قبل موعد دوامه أو بعد موعد دوامه</p>
+                    <p><strong>ملاحظة:</strong> في حال اختلاف المواعيد في برنامج ديوان الخدمة المدنية عن المواعيد المذكورة أعلاه يُرجى مراجعة قسم الإجازات والدوام للتأكد من ربط التوقيت</p>
+                </div>
+                
+                <div class="author-signature">
+                    <p><strong>إعداد: د. نواف خالد الزعبيби</strong></p>
+                    <p>مدرسة الشدادية المتوسطة بنين</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى المتوسطة -->
+        <div class="content-container" id="content3">
+            <div class="content-box">
+                <div class="pdf-only">نظام الدوام المرن - المرحلة المتوسطة</div>
+                <h2 class="content-title">قوانين الدوام المرن للمرحلة المتوسطة</h2>
+                
+                <div class="content-text">
+                    <p>جدول توضيح الحضور والانصراف وفقا لقانون الدوام المرن وتوقيت بصمة التواجد للعاملين في المرحلة المتوسطة</p>
+                </div>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>موعد الحضور</th>
+                            <th>فترة التواجد</th>
+                            <th>موعد الانصراف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل 6:55</td><td>8:55 - 9:56</td><td>13:05</td></tr>
+                        <tr><td>6:55</td><td>8:55 - 9:56</td><td>13:05</td></tr>
+                        <tr><td>6:56</td><td>8:56 - 9:57</td><td>13:06</td></tr>
+                        <tr><td>6:57</td><td>8:57 - 9:58</td><td>13:07</td></tr>
+                        <tr><td>6:58</td><td>8:58 - 9:59</td><td>13:08</td></tr>
+                        <tr><td>6:59</td><td>8:59 - 10:00</td><td>13:09</td></tr>
+                        <tr><td>7:00</td><td>9:00 - 10:01</td><td>13:10</td></tr>
+                        <tr><td>7:01</td><td>9:01 - 10:02</td><td>13:11</td></tr>
+                        <tr><td>7:02</td><td>9:02 - 10:03</td><td>13:12</td></tr>
+                        <tr><td>7:03</td><td>9:03 - 10:04</td><td>13:13</td></tr>
+                        <tr><td>7:04</td><td>9:04 - 10:05</td><td>13:14</td></tr>
+                        <tr><td>7:05</td><td>9:05 - 10:06</td><td>13:15</td></tr>
+                        <tr><td>7:06</td><td>9:06 - 10:07</td><td>13:16</td></tr>
+                        <tr><td>7:07</td><td>9:07 - 10:08</td><td>13:17</td></tr>
+                        <tr><td>7:08</td><td>9:08 - 10:09</td><td>13:18</td></tr>
+                        <tr><td>7:09</td><td>9:09 - 10:10</td><td>13:19</td></tr>
+                        <tr><td>7:10</td><td>9:10 - 10:11</td><td>13:20</td></tr>
+                        <tr><td>7:11</td><td>9:11 - 10:12</td><td>13:21</td></tr>
+                        <tr><td>7:12</td><td>9:12 - 10:13</td><td>13:22</td></tr>
+                        <tr><td>7:13</td><td>9:13 - 10:14</td><td>13:23</td></tr>
+                        <tr><td>7:14</td><td>9:14 - 10:15</td><td>13:24</td></tr>
+                        <tr><td>7:15</td><td>9:15 - 10:16</td><td>13:25</td></tr>
+                        <tr><td>7:16</td><td>9:16 - 10:17</td><td>13:26</td></tr>
+                        <tr><td>7:17</td><td>9:17 - 10:18</td><td>13:27</td></tr>
+                        <tr><td>7:18</td><td>9:18 - 10:19</td><td>13:28</td></tr>
+                        <tr><td>7:19</td><td>9:19 - 10:20</td><td>13:29</td></tr>
+                        <tr><td>7:20</td><td>9:20 - 10:21</td><td>13:30</td></tr>
+                        <tr><td>7:21</td><td>9:21 - 10:22</td><td>13:31</td></tr>
+                        <tr><td>7:22</td><td>9:22 - 10:23</td><td>13:32</td></tr>
+                        <tr><td>7:23</td><td>9:23 - 10:24</td><td>13:33</td></tr>
+                        <tr><td>7:24</td><td>9:24 - 10:25</td><td>13:34</td></tr>
+                        <tr><td>7:25</td><td>9:25 - 10:26</td><td>13:35</td></tr>
+                        <tr><td>7:26</td><td>9:26 - 10:27</td><td>13:36</td></tr>
+                        <tr><td>7:27</td><td>9:27 - 10:28</td><td>13:37</td></tr>
+                        <tr><td>7:28</td><td>9:28 - 10:29</td><td>13:38</td></tr>
+                        <tr><td>7:29</td><td>9:29 - 10:30</td><td>13:39</td></tr>
+                        <tr><td>7:30</td><td>9:30 - 10:31</td><td>13:40</td></tr>
+                        <tr><td>7:31 فأكثر</td><td>9:30 - 10:31</td><td>13:40</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3 class="section-title">تعديل بداية الاستئذان:</h3>
+                <div class="content-text">
+                    <p>الاستئذان يحسب من بداية الدوام وبداية الدوام المرن من الفترة (6:55_7:30) إذا يستطيع المعلم تحديد بداية دوامه الذي سيحسب منه بداية استئذانه وبالتالي يحدد معها بصمة تواجده وموعد انصرافه خلال الفترة التي يحددها مثال استأذن المعلم وحضر الساعة 10:40 طلب بداية الدوام الساعة 7:00 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7 ومدة الاستئذان 3.40 واذا قام بطلب من الساعة 7:20 فيحسب منه الاستئذان وموعد بصمة التواجد والانصراف كالحضور ساعة 7:20 ومدته 3.20 وفي حال عدم تعديل بداية الدوام فمدة الاستئذان 3:10 وموعد بصمة التواجد والانصراف كالحضور ساعة 7:30</p>
+                </div>
+
+                <h3 class="section-title">أمثلة على فترة التواجد والاستئذان:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1 (بدون تعديل من 7:30)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:30. موعد التواجد من 9:30-10:31 والانصراف 13:40. مثال: حضر المعلم من الاستئذان الساعة 9:30 ملزم بإثبات التواجد من 9:30 إلى 10:31 ولا يعفى منها سوى الحضور من 9:30 وبعد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2 (تعديل بداية إلى 7:25)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:25. موعد التواجد 9:25 إلى 10:26 والانصراف 13:35. مثال: حضر المعلم من الاستئذان الساعة 9:27 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان بفترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3 (تعديل بداية إلى 7:10)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:10. موعد التواجد من 9:10-10:11 والانصراف 13:20. مثال: حضر المعلم من الاستئذان الساعة 9:15 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان خلال فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4 (تعديل بداية إلى 6:55)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 6:55. موعد التواجد من 8:55-9:56 والانصراف 13:05. مثال: حضر المعلم من الاستئذان الساعة 8:30 فالمعلم ملزم بإثبات التواجد من 8:55 إلى 9:56 ولا يعفي من التواجد سوى الحضور من الساعة 8:55 وبعد</td>
+                    </tr>
+                </table>
+
+                <h3 class="section-title">حالات خاصة:</h3>
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 1:</div>
+                    <p>استئذان قبل فترة وأثناء فترة التواجد مثال: معلم كان موعد تواجده من 9:30-10:31 واستئذان الساعة 9:00 إلى نهاية الدوام فإنه يعفى من التواجد ولو استأذن كذلك الساعة 10:00 ممكن الاكتفاء ببصمة الانصراف (الاستئذان يكفي للإعفاء من التواجد)</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 2:</div>
+                    <p>استئذان خلال الدوام مثال: معلم حضر الساعة 7:00 صباحًا، موعد انصرافه 13:10، وبصمة تواجده من 9:00-10:01. إذا استأذن خلال الدوام من الساعة 8:00 إلى 10:00 فإنه معفي من التواجد لوقوع الاستئذان خلال فترة التواجد وموعد انصرافه يبقى 13:10 لأن الانصراف مبني على وقت الحضور</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 3:</div>
+                    <p>استئذان نهاية الدوام (الاستئذان مبني على وقت الحضور) مثال: حضر المعلم الساعة 7:20، موعد الانصراف 13:30. إذا استأذن الساعة 10:00 يحسب من الساعة 10:00 إلى 13:30 فتكون مدة الاستئذان 3:30 ساعات</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 4:</div>
+                    <p>للإعفاء من بصمة التواجد يحدد بداية الاستئذان قبل موعد الحضور بساعتين + دقيقة. مثال: حضر الساعة 9:25 من الاستئذان الصباحي، يحدد البداية 7:24، فيعفي من بصمة التواجد. موعد الانصراف يصبح 13:14</p>
+                </div>
+
+                <h3 class="section-title">جدول تفصيلي لتخفيف العمل:</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>التخفيف</th>
+                            <th>عدد الساعات</th>
+                            <th>وقته</th>
+                            <th>حضور</th>
+                            <th>التواجد من-إلى</th>
+                            <th>انصراف</th>
+                            <th>الاستئذان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">معاق ورعاية معاق</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:55</td>
+                            <td>معفي</td>
+                            <td>14:15</td>
+                            <td rowspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:55</td>
+                            <td>معفي</td>
+                            <td>12:15</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:55</td>
+                            <td>معфи</td>
+                            <td>13:15</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">مجلس طبي</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>8:55</td>
+                            <td>11:55-10:56</td>
+                            <td>14:15</td>
+                            <td>للإعفاء من التواجد الحضور من 10:56 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:55</td>
+                            <td>9:55-8:56</td>
+                            <td>12:15</td>
+                            <td>للإعفاء من التواجد الحضور من 8:56 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>7:55</td>
+                            <td>10:55-9:56</td>
+                            <td>13:15</td>
+                            <td>للإعفاء من التواجد الحضور من 9:56 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">حقوق الطفل</td>
+                            <td rowspan="2">حسب اللوائح والنظم</td>
+                            <td>بداية</td>
+                            <td>7:55</td>
+                            <td>10:55-9:56</td>
+                            <td>14:15</td>
+                            <td>للإعفاء من التواجد الحضور من 9:56 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>6:55</td>
+                            <td>9:55-8:56</td>
+                            <td>13:15</td>
+                            <td>للإعفاء من التواجد الحضور من 8:56 وبعد</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">أمثلة عامة شاملة:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1</td>
+                        <td>تخفيف ساعتين نهاية دوام حضر الساعة 09:45 من الاستئذان الصباحي يحسب الاستئذان من الساعة 6:55 وتكون مدته 2:50 وموعد الانصراف 13:15</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2</td>
+                        <td>تخفيف ساعتين بداية حضر الساعة 11:00 من الاستئذان الصباحي يحسب الاستئذان من الساعة 8:55 ومدته 2:05 وموعد الانصراف 14:15</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3</td>
+                        <td>تخفيف ساعة بداية الدوام استأذن الساعة 11:00 نهاية الدوام يحسب الاستئذان من الساعة 11:00 إلى 14:15 مدته 3:15 ساعة</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4</td>
+                        <td>تخفيف نهاية ساعة استأذن الساعة 8:30 إلى نهاية الدوام بصمة تواجد (8:55_9:56) فإنه معفي من التواجد لوقوع جزء من الاستئذان أثناء فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 5</td>
+                        <td>تخفيف ساعتين نهاية واستأذن خلال الدوام من الساعة 9:00 إلى 10:00 بصمة التواجد من 8:55 إلى 9:56 فإنه يعفي من التواجد لوقوع الاستئذان أثناء فترة التواجد وموعد الانصراف 12:15</td>
+                    </tr>
+                </table>
+                
+                <div class="info-section">
+                    <h3 class="info-title">معلومات مهمة عن دوام المرحلة المتوسطة</h3>
+                    <ul class="content-list">
+                        <li>للمعلم 12 ساعة وعدد 4 استئذانات ومدتها مفتوحة حسب موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع إذن باليوم الواحد</li>
+                        <li>يحتسب الاستئذان والتأخير بعد آخر وقت للدوام المرن (7:30) وعند الانصراف قبل الموعد المحدد لنهاية الدوام وكذلك عدم إثبات بصمة التواجد أو التأخير عنها</li>
+                        <li>المعلم غير ملزم بإثبات بصمة التواجد إذا حضر بعد مرور ساعتين + دقيقة من تحديد موعد استئذانه أو بداية دوامه أو وقع جزء من استئذانه خلال فترة التواجد</li>
+                        <li>الاستئذان خلال الدوام يتم إدخاله يدوياً بالنظم المتكاملة</li>
+                        <li>التأخير عن فترة التواجد فإنه يحتسب من بدايته مثال (بصمة التواجد من 9:00_10:01 قام بإثبات التواجد ساعة 11 مدة التأخير ساعتين)</li>
+                        <li>الاستئذان قبل موعد التواجد ويمر خلاله أو الاستئذان أثناء فترة التواجد يعفي من بصمة التواجد</li>
+                        <li>للإعفاء من بصمة التواجد الحضور من الساعة 9:30 وبعد في حال عدم تعديل الدوام الرسمي للاستئذان</li>
+                        <li>جميع الحالات التي يتم ذكرها تشمل للاستئذان الشخصي والطبي</li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <p><strong>ملاحظات عامة:</strong></p>
+                    <p>للمخفف 12 ساعة استئذان بعدد ٤ مرات بعد موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع استئذان باليوم الواحد</p>
+                    <p>الاستئذان لا يلغي التخفيف وموعد الحضور والانصراف والتواجد ثابته حتى لو حصل على استئذان</p>
+                    <p>يحسب الاستئذان من موعد بداية الدوام ويحسب التأخير بعد الحضور بعد بداية الدوام</p>
+                    <p>لا يمكن تعديل بداية استئذان فقط المتمتعين بالدوام المرن</p>
+                    <p>الاستئذان خلال الدوام يتم إدخاله يدوي بالنظم المتكاملة وجميع الحالات التي يتم ذكرها تشمل حالات الاستئذان الطبي والش個人ي</p>
+                    <p>موعد التواجد ثابت سواء حضر قبل موعد دوامه أو بعد موعد دوامه</p>
+                    <p><strong>ملاحظة:</strong> في حال اختلاف المواعيد في برنامج ديوان الخدمة المدنية عن المواعيد المذكورة أعلاه يُرجى مراجعة قسم الإجازات والدوام للتأكد من ربط التوقيت</p>
+                </div>
+                
+                <div class="author-signature">
+                    <p><strong>إعداد: د. نواف خالد الزعبي</strong></p>
+                    <p>مدرسة الشدادية المتوسطة بنين</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى الثانوية -->
+        <div class="content-container" id="content4">
+            <div class="content-box">
+                <div class="pdf-only">نظام الدوام المرن - المرحلة الثانوية</div>
+                <h2 class="content-title">قوانين الدوام المرن للمرحلة الثانوية</h2>
+                
+                <div class="content-text">
+                    <p>جدول توضيح الحضور والانصراف وفقا لقانون الدوام المرن وتوقيت بصمة التواجد للعاملين في المرحلة الثانوية</p>
+                </div>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>موعد الحضور</th>
+                            <th>فترة التواجد</th>
+                            <th>موعد الانصراف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل 7:00</td><td>9:00 - 10:01</td><td>13:40</td></tr>
+                        <tr><td>7:00</td><td>9:00 - 10:01</td><td>13:40</td></tr>
+                        <tr><td>7:01</td><td>9:01 - 10:02</td><td>13:41</td></tr>
+                        <tr><td>7:02</td><td>9:02 - 10:03</td><td>13:42</td></tr>
+                        <tr><td>7:03</td><td>9:03 - 10:04</td><td>13:43</td></tr>
+                        <tr><td>7:04</td><td>9:04 - 10:05</td><td>13:44</td></tr>
+                        <tr><td>7:05</td><td>9:05 - 10:06</td><td>13:45</td></tr>
+                        <tr><td>7:06</td><td>9:06 - 10:07</td><td>13:46</td></tr>
+                        <tr><td>7:07</td><td>9:07 - 10:08</td><td>13:47</td></tr>
+                        <tr><td>7:08</td><td>9:08 - 10:09</td><td>13:48</td></tr>
+                        <tr><td>7:09</td><td>9:09 - 10:10</td><td>13:49</td></tr>
+                        <tr><td>7:10</td><td>9:10 - 10:11</td><td>13:50</td></tr>
+                        <tr><td>7:11</td><td>9:11 - 10:12</td><td>13:51</td></tr>
+                        <tr><td>7:12</td><td>9:12 - 10:13</td><td>13:52</td></tr>
+                        <tr><td>7:13</td><td>9:13 - 10:14</td><td>13:53</td></tr>
+                        <tr><td>7:14</td><td>9:14 - 10:15</td><td>13:54</td></tr>
+                        <tr><td>7:15</td><td>9:15 - 10:16</td><td>13:55</td></tr>
+                        <tr><td>7:16</td><td>9:16 - 10:17</td><td>13:56</td></tr>
+                        <tr><td>7:17</td><td>9:17 - 10:18</td><td>13:57</td></tr>
+                        <tr><td>7:18</td><td>9:18 - 10:19</td><td>13:58</td></tr>
+                        <tr><td>7:19</td><td>9:19 - 10:20</td><td>13:59</td></tr>
+                        <tr><td>7:20</td><td>9:20 - 10:21</td><td>14:00</td></tr>
+                        <tr><td>7:21</td><td>9:21 - 10:22</td><td>14:01</td></tr>
+                        <tr><td>7:22</td><td>9:22 - 10:23</td><td>14:02</td></tr>
+                        <tr><td>7:23</td><td>9:23 - 10:24</td><td>14:03</td></tr>
+                        <tr><td>7:24</td><td>9:24 - 10:25</td><td>14:04</td></tr>
+                        <tr><td>7:25</td><td>9:25 - 10:26</td><td>14:05</td></tr>
+                        <tr><td>7:26</td><td>9:26 - 10:27</td><td>14:06</td></tr>
+                        <tr><td>7:27</td><td>9:27 - 10:28</td><td>14:07</td></tr>
+                        <tr><td>7:28</td><td>9:28 - 10:29</td><td>14:08</td></tr>
+                        <tr><td>7:29</td><td>9:29 - 10:30</td><td>14:09</td></tr>
+                        <tr><td>7:30</td><td>9:30 - 10:31</td><td>14:10</td></tr>
+                        <tr><td>7:31 فأكثر</td><td>9:30 - 10:31</td><td>14:10</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3 class="section-title">تعديل بداية الاستئذان:</h3>
+                <div class="content-text">
+                    <p>الاستئذان يحسب من بداية الدوام وبداية الدوام المرن من الفترة (7:00_7:30) إذا يستطيع المعلم تحديد بداية دوامه الذي سيحسب منه بداية استئذانه وبالتالي يحدد معها بصمة تواجده وموعد انصرافه خلال الفترة التي يحددها مثال استأذن المعلم وحضر الساعة 10:40 طلب بداية الدوام الساعة 7:00 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7 ومدة الاستئذان 3.40 واذا قام بطلب من الساعة 7:20 فيحسب منه الاستئذان وموعد بصمة التواجد والانصراف كالحضور ساعة 7:20 ومدته 3.20 وفي حال عدم تعديل بداية الدوام فمدة الاستئذان 3:10 وموعد بصمة التواجد والانصراف كالحضور ساعة 7:30</p>
+                </div>
+
+                <h3 class="section-title">أمثلة على فترة التواجد والاستئذان:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1 (بدون تعديل من 7:30)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:30. موعد التواجد من 9:30-10:31 والانصراف 14:10. مثال: حضر المعلم من الاستئذان الساعة 9:30 ملزم بإثبات التواجد من 9:30 إلى 10:31 ولا يعفى منها سوى الحضور من 9:30 وبعد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2 (تعديل بداية إلى 7:25)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:25. موعد التواجد 9:25 إلى 10:26 والانصراف 14:05. مثال: حضر المعلم من الاستئذان الساعة 9:27 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان بفترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3 (تعديل بداية إلى 7:10)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:10. موعد التواجد من 9:10-10:11 والانصراف 13:50. مثال: حضر المعلم من الاستئذان الساعة 9:15 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان خلال فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4 (تعديل بداية إلى 7:00)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:00. موعد التواجد من 9:00-10:01 والانصراف 13:40. مثال: حضر المعلم من الاستئذان الساعة 8:30 فالمعلم ملزم بإثبات التواجد من 9:00 إلى 10:01 ولا يعفي من التواجد سوى الحضور من الساعة 9:00 وبعد</td>
+                    </tr>
+                </table>
+
+                <h3 class="section-title">حالات خاصة:</h3>
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 1:</div>
+                    <p>استئذان قبل فترة وأثناء فترة التواجد مثال: معلم كان موعد تواجده من 9:30-10:31 واستئذان الساعة 9:00 إلى نهاية الدوام فإنه يعفى من التواجد ولو استأذن كذلك الساعة 10:00 ممكن الاكتفاء ببصمة الانصراف (الاستئذان يكفي للإعفاء من التواجد)</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 2:</div>
+                    <p>استئذان خلال الدوام مثال: معلم حضر الساعة 7:00 صباحًا، موعد انصرافه 13:40، وبصمة تواجده من 9:00-10:01. إذا استأذن خلال الدوام من الساعة 8:00 إلى 10:00 فإنه معفي من التواجد لوقوع الاستئذان خلال فترة التواجد وموعد انصرافه يبقى 13:40 لأن الانصراف مبني على وقت الحضور</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 3:</div>
+                    <p>استئذان نهاية الدوام (الاستئذان مبني على وقت الحضور) مثال: حضر المعلم الساعة 7:20، موعد الانصراف 14:00. إذا استأذن الساعة 10:00 يحسب من الساعة 10:00 إلى 14:00 فتكون مدة الاستئذان 4 ساعات</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 4:</div>
+                    <p>للإعفاء من بصمة التواجد يحدد بداية الاستئذان قبل موعد الحضور بساعتين + دقيقة. مثال: حضر الساعة 9:25 من الاستئذان الصباحي، يحدد البداية 7:24، فيعفي من بصمة التواجد. موعد الانصراف يصبح 13:44</p>
+                </div>
+
+                <h3 class="section-title">جدول تفصيلي لتخفيف العمل:</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>التخفيف</th>
+                            <th>عدد الساعات</th>
+                            <th>وقته</th>
+                            <th>حضور</th>
+                            <th>التواجد من-إلى</th>
+                            <th>انصراف</th>
+                            <th>الاستئذان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">معاق ورعاية معاق</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>9:00</td>
+                            <td>معفي</td>
+                            <td>14:40</td>
+                            <td rowspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:00</td>
+                            <td>معفي</td>
+                            <td>12:40</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>8:00</td>
+                            <td>معفي</td>
+                            <td>13:40</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">مجلس طби</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>9:00</td>
+                            <td>12:00-11:01</td>
+                            <td>14:40</td>
+                            <td>للإعفاء من التواجد الحضور من 11:01 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:00</td>
+                            <td>10:00-9:01</td>
+                            <td>12:40</td>
+                            <td>للإعفاء من التواجد الحضور من 9:01 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>8:00</td>
+                            <td>11:00-10:01</td>
+                            <td>13:40</td>
+                            <td>للإعفاء من التواجد الحضور من 10:01 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">حقوق الطفل</td>
+                            <td rowspan="2">حسب اللوائح والنظم</td>
+                            <td>بداية</td>
+                            <td>8:00</td>
+                            <td>11:00-10:01</td>
+                            <td>14:40</td>
+                            <td>للإعفاء من التواجد الحضور من 10:01 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:00</td>
+                            <td>10:00-9:01</td>
+                            <td>13:40</td>
+                            <td>للإعفاء من التواجد الحضور من 9:01 وبعد</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">أمثلة عامة شاملة:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1</td>
+                        <td>تخفيف ساعتين نهاية دوام حضر الساعة 09:45 من الاستئذان الصباحي يحسب الاستئذان من الساعة 7:00 وتكون مدته 2:45 وموعد الانصراف 13:40</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2</td>
+                        <td>تخفيف ساعتين بداية حضر الساعة 11:00 من الاستئذان الصباحي يحسب الاستئذان من الساعة 9:00 ومدته 2:00 وموعد الانصراف 14:40</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3</td>
+                        <td>تخفيف ساعة بداية الدوام استأذن الساعة 11:00 نهاية الدوام يحسب الاستئذان من الساعة 11:00 إلى 14:40 مدته 3:40 ساعة</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4</td>
+                        <td>تخفيف نهاية ساعة استأذن الساعة 8:30 إلى نهاية الدوام بصمة تواجد (9:00_10:01) فإنه معفي من التواجد لوقوع جزء من الاستئذان أثناء فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 5</td>
+                        <td>تخفيف ساعتين نهاية واستأذن خلال الدوام من الساعة 9:00 إلى 10:00 بصمة التواجد من 9:00 إلى 10:01 فإنه يعفي من التواجد لوقوع الاستئذان أثناء فترة التواجد وموعد الانصراف 12:40</td>
+                    </tr>
+                </table>
+                
+                <div class="info-section">
+                    <h3 class="info-title">معلومات مهمة عن دوام المرحلة الثانوية</h3>
+                    <ul class="content-list">
+                        <li>للمعلم 12 ساعة وعدد 4 استئذانات ومدتها مفتوحة حسب موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع إذن باليوم الواحد</li>
+                        <li>يحتسب الاستئذان والتأخير بعد آخر وقت للدوام المرن (7:30) وعند الانصراف قبل الموعد المحدد لنهاية الدوام وكذلك عدم إثبات بصمة التواجد أو التأخير عنها</li>
+                        <li>المعلم غير ملزم بإثبات بصمة التواجد إذا حضر بعد مرور ساعتين + دقيقة من تحديد موعد استئذانه أو بداية دوامه أو وقع جزء من استئذانه خلال فترة التواجد</li>
+                        <li>الاستئذان خلال الدوام يتم إدخاله يدوياً بالنظم المتكاملة</li>
+                        <li>التأخير عن فترة التواجد فإنه يحتسب من بدايته مثال (بصمة التواجد من 9:00_10:01 قام بإثبات التواجد ساعة 11 مدة التأخير ساعتين)</li>
+                        <li>الاستئذان قبل موعد التواجد ويمر خلاله أو الاستئذان أثناء فترة التواجد يعفي من بصمة التواجد</li>
+                        <li>للإعفاء من بصمة التواجد الحضور من الساعة 9:30 وبعد في حال عدم تعديل الدوام الرسمي للاستئذان</li>
+                        <li>جميع الحالات التي يتم ذكرها تشمل للاستئذان الشخصي والطبي</li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <p><strong>ملاحظات عامة:</strong></p>
+                    <p>للمخفف 12 ساعة استئذان بعدد ٤ مرات بعد موافقة الإدارة المدرسية ويمكن الحصول على أكثر من نوع استئذان باليوم الواحد</p>
+                    <p>الاستئذان لا يلغي التخفيف وموعد الحضور والانصراف والتواجد ثابته حتى لو حصل على استئذان</p>
+                    <p>يحسب الاستئذان من موعد بداية الدوام ويحسب التأخير بعد الحضور بعد بداية الدوام</p>
+                    <p>لا يمكن تعديل بداية استئذان فقط المتمتعين بالدوام المرن</p>
+                    <p>الاستئذان خلال الدوام يتم إدخاله يدوي بالنظم المتكاملة وجميع الحالات التي يتم ذكرها تشمل حالات الاستئذان الطبي والشخصي</p>
+                    <p>موعد التواجد ثابت سواء حضر قبل موعد دوامه أو بعد موعد دوامه</p>
+                    <p><strong>ملاحظة:</strong> في حال اختلاف المواعيد في برنامج ديوان الخدمة المدنية عن المواعيد المذكورة أعلاه يُرجى مراجعة قسم الإجازات والدوام للتأكد من ربط التوقيت</p>
+                </div>
+                
+                <div class="author-signature">
+                    <p><strong>إعداد: د. نواف خالد الزعبي</strong></p>
+                    <p>مدرسة الشدادية المتوسطة بنين</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- محتوى الوزارة والمناطق -->
+        <div class="content-container" id="content5">
+            <div class="content-box">
+                <div class="pdf-only">نظام الدوام المرن - الوزارة والمناطق</div>
+                <h2 class="content-title">قوانين الدوام المرن للوزارة والمناطق</h2>
+                
+                <div class="content-text">
+                    <p>جدول توضيح الحضور والانصراف وفقا لقانون الدوام المرن وتوقيت بصمة التواجد للعاملين في الوزارة والمناطق</p>
+                </div>
+                
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>موعد الحضور</th>
+                            <th>فترة التواجد</th>
+                            <th>موعد الانصراف</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>قبل 7:30</td><td>9:30 - 10:31</td><td>14:30</td></tr>
+                        <tr><td>7:30</td><td>9:30 - 10:31</td><td>14:30</td></tr>
+                        <tr><td>7:31</td><td>9:31 - 10:32</td><td>14:31</td></tr>
+                        <tr><td>7:32</td><td>9:32 - 10:33</td><td>14:32</td></tr>
+                        <tr><td>7:33</td><td>9:33 - 10:34</td><td>14:33</td></tr>
+                        <tr><td>7:34</td><td>9:34 - 10:35</td><td>14:34</td></tr>
+                        <tr><td>7:35</td><td>9:35 - 10:36</td><td>14:35</td></tr>
+                        <tr><td>7:36</td><td>9:36 - 10:37</td><td>14:36</td></tr>
+                        <tr><td>7:37</td><td>9:37 - 10:38</td><td>14:37</td></tr>
+                        <tr><td>7:38</td><td>9:38 - 10:39</td><td>14:38</td></tr>
+                        <tr><td>7:39</td><td>9:39 - 10:40</td><td>14:39</td></tr>
+                        <tr><td>7:40</td><td>9:40 - 10:41</td><td>14:40</td></tr>
+                        <tr><td>7:41</td><td>9:41 - 10:42</td><td>14:41</td></tr>
+                        <tr><td>7:42</td><td>9:42 - 10:43</td><td>14:42</td></tr>
+                        <tr><td>7:43</td><td>9:43 - 10:44</td><td>14:43</td></tr>
+                        <tr><td>7:44</td><td>9:44 - 10:45</td><td>14:44</td></tr>
+                        <tr><td>7:45</td><td>9:45 - 10:46</td><td>14:45</td></tr>
+                        <tr><td>7:46</td><td>9:46 - 10:47</td><td>14:46</td></tr>
+                        <tr><td>7:47</td><td>9:47 - 10:48</td><td>14:47</td></tr>
+                        <tr><td>7:48</td><td>9:48 - 10:49</td><td>14:48</td></tr>
+                        <tr><td>7:49</td><td>9:49 - 10:50</td><td>14:49</td></tr>
+                        <tr><td>7:50</td><td>9:50 - 10:51</td><td>14:50</td></tr>
+                        <tr><td>7:51</td><td>9:51 - 10:52</td><td>14:51</td></tr>
+                        <tr><td>7:52</td><td>9:52 - 10:53</td><td>14:52</td></tr>
+                        <tr><td>7:53</td><td>9:53 - 10:54</td><td>14:53</td></tr>
+                        <tr><td>7:54</td><td>9:54 - 10:55</td><td>14:54</td></tr>
+                        <tr><td>7:55</td><td>9:55 - 10:56</td><td>14:55</td></tr>
+                        <tr><td>7:56</td><td>9:56 - 10:57</td><td>14:56</td></tr>
+                        <tr><td>7:57</td><td>9:57 - 10:58</td><td>14:57</td></tr>
+                        <tr><td>7:58</td><td>9:58 - 10:59</td><td>14:58</td></tr>
+                        <tr><td>7:59</td><td>9:59 - 11:00</td><td>14:59</td></tr>
+                        <tr><td>8:00</td><td>10:00 - 11:01</td><td>15:00</td></tr>
+                        <tr><td>8:01 فأكثر</td><td>10:00 - 11:01</td><td>15:00</td></tr>
+                    </tbody>
+                </table>
+                
+                <h3 class="section-title">تعديل بداية الاستئذان:</h3>
+                <div class="content-text">
+                    <p>الاستئذان يحسب من بداية الدوام وبداية الدوام المرن من الفترة (7:30_8:00) إذا يستطيع المعلم تحديد بداية دوامه الذي سيحسب منه بداية استئذانه وبالتالي يحدد معها بصمة تواجده وموعد انصرافه خلال الفترة التي يحددها مثال استأذن المعلم وحضر الساعة 10:40 طلب بداية الدوام الساعة 7:30 فيحسب منه وموعد بصمة التواجد والانصراف كالحضور ساعة 7:30 ومدة الاستئذان 3.10 واذا قام بطلب من الساعة 7:50 فيحسب منه الاستئذان وموعد بصمة التواجد والانصراف كالحضور ساعة 7:50 ومدته 2.50 وفي حال عدم تعديل بداية الدوام فمدة الاستئذان 2:40 وموعد بصمة التواجد والانصراف كالحضور ساعة 8:00</p>
+                </div>
+
+                <h3 class="section-title">أمثلة على فترة التواجد والاستئذان:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1 (بدون تعديل من 8:00)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 8:00. موعد التواجد من 10:00-11:01 والانصراف 15:00. مثال: حضر المعلم من الاستئذان الساعة 10:00 ملزم بإثبات التواجد من 10:00 إلى 11:01 ولا يعفى منها سوى الحضور من 10:00 وبعد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2 (تعديل بداية إلى 7:45)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:45. موعد التواجد 9:45 إلى 10:46 والانصراف 14:45. مثال: حضر المعلم من الاستئذان الساعة 9:47 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان بفترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3 (تعديل بداية إلى 7:35)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:35. موعد التواجد من 9:35-10:36 والانصراف 14:35. مثال: حضر المعلم من الاستئذان الساعة 9:40 فالمعلم معفي من التواجد لوقوع جزء من الاستئذان خلال فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4 (تعديل بداية إلى 7:30)</td>
+                        <td>يحسب ويعتبر كالحضور الساعة 7:30. موعد التواجد من 9:30-10:31 والانصراف 14:30. مثال: حضر المعلم من الاستئذان الساعة 9:00 فالمعلم ملزم بإثبات التواجد من 9:30 إلى 10:31 ولا يعفي من التواجد سوى الحضور من الساعة 9:30 وبعد</td>
+                    </tr>
+                </table>
+
+                <h3 class="section-title">حالات خاصة:</h3>
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 1:</div>
+                    <p>استئذان قبل فترة وأثناء فترة التواجد مثال: معلم كان موعد تواجده من 10:00-11:01 واستئذان الساعة 9:30 إلى نهاية الدوام فإنه يعفى من التواجد ولو استأذن كذلك الساعة 10:30 ممكن الاكتفاء ببصمة الانصراف (الاستئذان يكفي للإعفاء من التواجد)</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 2:</div>
+                    <p>استئذان خلال الدوام مثال: معلم حضر الساعة 7:30 صباحًا، موعد انصرافه 14:30، وبصمة تواجده من 9:30-10:31. إذا استأذن خلال الدوام من الساعة 9:00 إلى 10:00 فإنه معفي من التواجد لوقوع الاستئذان خلال فترة التواجد وموعد انصرافه يبقى 14:30 لأن الانصراف مبني على وقت الحضور</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 3:</div>
+                    <p>استئذان نهاية الدوام (الاستئذان مبني على وقت الحضور) مثال: حضر المعلم الساعة 7:50، موعد الانصراف 14:50. إذا استأذن الساعة 11:00 يحسب من الساعة 11:00 إلى 14:50 فتكون مدة الاستئذان 3:50 ساعات</p>
+                </div>
+                
+                <div class="special-cases">
+                    <div class="case-title">حالة خاصة 4:</div>
+                    <p>للإعفاء من بصمة التواجد يحدد بداية الاستئذان قبل موعد الحضور بساعتين + دقيقة. مثال: حضر الساعة 10:25 من الاستئذان الصباحي، يحدد البداية 8:24، فيعفي من بصمة التواجد. موعد الانصراف يصبح 14:24</p>
+                </div>
+
+                <h3 class="section-title">جدول تفصيلي لتخفيف العمل:</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>التخفيف</th>
+                            <th>عدد الساعات</th>
+                            <th>وقته</th>
+                            <th>حضور</th>
+                            <th>التواجد من-إلى</th>
+                            <th>انصراف</th>
+                            <th>الاستئذان</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="3">معاق ورعاية معاق</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>9:30</td>
+                            <td>معفي</td>
+                            <td>15:30</td>
+                            <td rowspan="3"></td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:30</td>
+                            <td>معفي</td>
+                            <td>13:30</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>8:30</td>
+                            <td>معفي</td>
+                            <td>14:30</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="3">مجلس طبي</td>
+                            <td rowspan="3">ساعتان</td>
+                            <td>بداية</td>
+                            <td>9:30</td>
+                            <td>12:30-11:31</td>
+                            <td>15:30</td>
+                            <td>للإعفاء من التواجد الحضور من 11:31 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:30</td>
+                            <td>10:30-9:31</td>
+                            <td>13:30</td>
+                            <td>للإعفاء من التواجد الحضور من 9:31 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>بداية ونهاية</td>
+                            <td>8:30</td>
+                            <td>11:30-10:31</td>
+                            <td>14:30</td>
+                            <td>للإعفاء من التواجد الحضور من 10:31 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">حقوق الطفل</td>
+                            <td rowspan="2">حسب اللوائح والنظم</td>
+                            <td>بداية</td>
+                            <td>8:30</td>
+                            <td>11:30-10:31</td>
+                            <td>15:30</td>
+                            <td>للإعفاء من التواجد الحضور من 10:31 وبعد</td>
+                        </tr>
+                        <tr>
+                            <td>نهاية</td>
+                            <td>7:30</td>
+                            <td>10:30-9:31</td>
+                            <td>14:30</td>
+                            <td>للإعفاء من التواجد الحضور من 9:31 وبعد</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="section-title">أمثلة عامة شاملة:</h3>
+                <table class="example-table">
+                    <tr>
+                        <th>المثال</th>
+                        <th>التفاصيل</th>
+                    </tr>
+                    <tr>
+                        <td>مثال 1</td>
+                        <td>تخفيف ساعتين نهاية دوام حضر الساعة 10:15 من الاستئذان الصباحي يحسب الاستئذان من الساعة 7:30 وتكون مدته 2:45 وموعد الانصراف 14:30</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 2</td>
+                        <td>تخفيف ساعتين بداية حضر الساعة 11:30 من الاستئذان الصباحي يحسب الاستئذان من الساعة 9:30 ومدته 2:00 وموعد الانصراف 15:30</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 3</td>
+                        <td>تخفيف ساعة بداية الدوام استأذن الساعة 11:30 نهاية الدوام يحسب الاستئذان من الساعة 11:30 إلى 15:30 مدته 4:00 ساعة</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 4</td>
+                        <td>تخفيف نهاية ساعة استأذن الساعة 9:00 إلى نهاية الدوام بصمة تواجد (9:30_10:31) فإنه معفي من التواجد لوقوع جزء من الاستئذان أثناء فترة التواجد</td>
+                    </tr>
+                    <tr>
+                        <td>مثال 5</td>
+                        <td>تخفيف ساعتين نهاية واستأذن خلال الدوام من الساعة 9:30 إلى 10:30 بصمة التواجد من 9:30 إلى 10:31 فإنه يعفي من التواجد لوقوع الاستئذان أثناء فترة التواجد وموعد الانصراف 13:30</td>
+                    </tr>
+                </table>
+                
+                <div class="info-section">
+                    <h3 class="info-title">معلومات مهمة عن دوام الوزارة والمناطق</h3>
+                    <ul class="content-list">
+                        <li>للموظف 12 ساعة وعدد 4 استئذانات ومدتها مفتوحة حسب موافقة الإدارة ويمكن الحصول على أكثر من نوع إذن باليوم الواحد</li>
+                        <li>يحتسب الاستئذان والتأخير بعد آخر وقت للدوام المرن (8:00) وعند الانصراف قبل الموعد المحدد لنهاية الدوام وكذلك عدم إثبات بصمة التواجد أو التأخير عنها</li>
+                        <li>الموظف غير ملزم بإثبات بصمة التواجد إذا حضر بعد مرور ساعتين + دقيقة من تحديد موعد استئذانه أو بداية دوامه أو وقع جزء من استئذانه خلال فترة التواجد</li>
+                        <li>الاستئذان خلال الدوام يتم إدخاله يدوياً بالنظم المتكاملة</li>
+                        <li>التأخير عن فترة التواجد فإنه يحتسب من بدايته مثال (بصمة التواجد من 10:00_11:01 قام بإثبات التواجد ساعة 12 مدة التأخير ساعتين)</li>
+                        <li>الاستئذان قبل موعد التواجد ويمر خلاله أو الاستئذان أثناء فترة التواجد يعفي من بصمة التواجد</li>
+                        <li>للإعفاء من بصمة التواجد الحضور من الساعة 10:00 وبعد في حال عدم تعديل الدوام الرسمي للاستئذان</li>
+                        <li>جميع الحالات التي يتم ذكرها تشمل للاستئذان الشخصي والطبي</li>
+                    </ul>
+                </div>
+                
+                <div class="note">
+                    <p><strong>ملاحظات عامة:</strong></p>
+                    <p>للمخفف 12 ساعة استئذان بعدد ٤ مرات بعد موافقة الإدارة ويمكن الحصول على أكثر من نوع استئذان باليوم الواحد</p>
+                    <p>الاستئذان لا يلغي التخفيف وموعد الحضور والانصراف والتواجد ثابته حتى لو حصل على استئذان</p>
+                    <p>يحسب الاستئذان من موعد بداية الدوام ويحسب التأخير بعد الحضور بعد بداية الدوام</p>
+                    <p>لا يمكن تعديل بداية استئذان فقط المتمتعين بالدوام المرن</p>
+                    <p>الاستئذان خلال الدوام يتم إدخاله يدوي بالنظم المتكاملة وجميع الحالات التي يتم ذكرها تشمل حالات الاستئذان الطبي والشخصي</p>
+                    <p>موعد التواجد ثابت سواء حضر قبل موعد دوامه أو بعد موعد دوامه</p>
+                    <p><strong>ملاحظة:</strong> في حال اختلاف المواعيد في برنامج ديوان الخدمة المدنية عن المواعيد المذكورة أعلاه يُرجى مراجعة قسم الإجازات والدوام للتأكد من ربط التوقيت</p>
+                </div>
+                
+                <div class="author-signature">
+                    <p><strong>إعداد: د. نواف خالد الزعبي</strong></p>
+                    <p>مدرسة الشدادية المتوسطة بنين</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <button class="btn-print" onclick="generatePDF()">تحميل PDF</button>
+            <p>جميع الحقوق محفوظة © 2023 - إعداد د. نواف خالد الزعبي</p>
+        </div>
+    </div>
+    
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <div class="notification" id="notification">
+        <i class="fas fa-check-circle"></i> تم تحميل المحتوى بنجاح
+    </div>
+
+    <script>
+        // دالة لعرض المحتوى المناسب عند النقر على مرحلة
+        function showContent(stageNumber) {
+            // إخفاء جميع محتويات المراحل
+            const contents = document.querySelectorAll('.content-container');
+            contents.forEach(content => {
+                content.style.display = 'none';
+            });
+            
+            // إظهار المحتوى المحدد
+            document.getElementById('content' + stageNumber).style.display = 'block';
+            
+            // تحديث حالة النشاط للمراحل
+            const stages = document.querySelectorAll('.stage-box');
+            stages.forEach((stage, index) => {
+                if (index === stageNumber - 1) {
+                    stage.classList.add('active-stage');
+                } else {
+                    stage.classList.remove('active-stage');
+                }
+            });
+            
+            // إظهار إشعار
+            showNotification('تم تحميل محتوى المرحلة بنجاح');
+            
+            // تحديث شريط التقدم
+            updateProgressBar(stageNumber);
+            
+            // التمرير إلى الأعلى
+            scrollToTop();
+        }
+        
+        // دالة التمرير إلى الأعلى
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // دالة تحديث شريط التقدم
+        function updateProgressBar(stageNumber) {
+            const progressBar = document.getElementById('progressBar');
+            const progressPercentage = (stageNumber / 5) * 100;
+            progressBar.style.width = progressPercentage + '%';
+        }
+        
+        // دالة إظهار الإشعارات
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.innerHTML = '<i class="fas fa-check-circle"></i> ' + message;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // دالة إنشاء PDF
+        function generatePDF() {
+            const element = document.getElementById('content' + getActiveStage());
+            const options = {
+                margin: 10,
+                filename: 'نظام_الدوام_المرن.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().set(options).from(element).save();
+        }
+        
+        // دالة للحصول على المرحلة النشطة
+        function getActiveStage() {
+            const stages = document.querySelectorAll('.stage-box');
+            for (let i = 0; i < stages.length; i++) {
+                if (stages[i].classList.contains('active-stage')) {
+                    return i + 1;
+                }
+            }
+            return 1;
+        }
+        
+        // دالة لحساب وقت الانصراف
+        function calculateSchedule() {
+            const stage = document.getElementById('stage').value;
+            const arrival = document.getElementById('arrival').value;
+            const requiredHours = parseInt(document.getElementById('required-hours').value);
+            const breakTime = parseInt(document.getElementById('break-time').value);
+            
+            // تحويل وقت الحضور إلى دقائق
+            const [arrivalHours, arrivalMinutes] = arrival.split(':').map(Number);
+            let totalArrivalMinutes = arrivalHours * 60 + arrivalMinutes;
+            
+            // إضافة ساعات العمل والاستراحة
+            let totalDepartureMinutes = totalArrivalMinutes + requiredHours * 60 + breakTime;
+            
+            // تحويل الدقائق إلى توقيت
+            let departureHours = Math.floor(totalDepartureMinutes / 60);
+            const departureMinutes = totalDepartureMinutes % 60;
+            
+            // تحويل إلى توقيت 24 ساعة
+            departureHours = departureHours % 24;
+            
+            // تنسيق الوقت
+            const formattedDeparture = `${departureHours.toString().padStart(2, '0')}:${departureMinutes.toString().padStart(2, '0')}`;
+            
+            // عرض النتيجة
+            const resultElement = document.getElementById('calculatorResult');
+            resultElement.innerHTML = `وقت الانصراف المتوقع: <span style="color: #2c3e50; font-size: 1.2rem;">${formattedDeparture}</span>`;
+            resultElement.style.display = 'block';
+            
+            // إظهار إشعار
+            showNotification('تم حساب وقت الانصراف بنجاح');
+        }
+        
+        // إظهار زر العودة للأعلى عند التمرير
+        window.addEventListener('scroll', () => {
+            const backToTopButton = document.getElementById('backToTop');
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        
+        // التمرير إلى الأعلى عند النقر على الزر
+        document.getElementById('backToTop').addEventListener('click', scrollToTop);
+        
+        // تهيئة أولية
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProgressBar(1);
+            
+            // إضافة مستمعي الأحداث لأزرار المراحل
+            const stages = document.querySelectorAll('.stage-box');
+            stages.forEach((stage, index) => {
+                stage.addEventListener('click', () => showContent(index + 1));
+            });
+        });
+    </script>
+</body>
+</html>
